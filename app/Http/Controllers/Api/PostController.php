@@ -42,7 +42,11 @@ class PostController extends Controller
      */
     public function show(Post $post)
     {
-        //
+        $result=$this->service->showPost($post);
+        $actionResult=$result->success?
+            (new ApiResponseBuilder())->message('Post showed successfully.'):
+            (new ApiResponseBuilder())->message('Something went wrong, please try again.');
+        return $actionResult->data(new PostResource($result->data))->response();
     }
 
     /**
