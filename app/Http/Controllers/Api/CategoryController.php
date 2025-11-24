@@ -4,11 +4,11 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreCategoryRequest;
-use App\Http\Requests\UpdateCategoryRequest;
 use App\Http\Resources\CategoryResource;
 use App\Models\Category;
 use App\Services\ApiResponseBuilder;
 use App\Services\CategoryService;
+use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
@@ -24,19 +24,15 @@ class CategoryController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
      * Store a newly created resource in storage.
      */
     public function store(StoreCategoryRequest $request)
     {
-        //
+        $result=$this->service->addCategory($request->all());
+        $actionResult=$result->success?
+            (new ApiResponseBuilder())->message('Category added successfully.'):
+            (new ApiResponseBuilder())->message('Something went wrong, please try again.');
+        return $actionResult->data(new CategoryResource($result->data))->response();
     }
 
     /**
@@ -44,21 +40,17 @@ class CategoryController extends Controller
      */
     public function show(Category $category)
     {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Category $category)
-    {
-        //
+        $result=$this->service->showCategory($category);
+        $actionResult=$result->success?
+            (new ApiResponseBuilder())->message('Category showed successfully'):
+            (new ApiResponseBuilder())->message('Something went wrong, please try again.');
+        return $actionResult->data(new CategoryResource($result->data))->response();
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateCategoryRequest $request, Category $category)
+    public function update(Request $request, Category $category)
     {
         //
     }
