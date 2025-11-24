@@ -26,8 +26,15 @@ class CategoryService
             return $category;
         });
     }
-    public function updateCategory($category,$request){
-
+    public function updateCategory($request,$category){
+        return app(TryService::class)(function () use ($request,$category){
+            $category->update($request);
+            return $category;
+        });
     }
-    public function deleteCategory($category){}
+    public function deleteCategory($category){
+        return app(TryService::class)(function () use ($category){
+            $category->update(['is_active'=>0]);
+        });
+    }
 }

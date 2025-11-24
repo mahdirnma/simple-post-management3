@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreCategoryRequest;
+use App\Http\Requests\UpdateCategoryRequest;
 use App\Http\Resources\CategoryResource;
 use App\Models\Category;
 use App\Services\ApiResponseBuilder;
@@ -50,9 +51,13 @@ class CategoryController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Category $category)
+    public function update(UpdateCategoryRequest $request, Category $category)
     {
-        //
+        $result=$this->service->updateCategory($request->all(),$category);
+        $actionResult=$result->success?
+            (new ApiResponseBuilder())->message('Category updated successfully.'):
+            (new ApiResponseBuilder())->message('Something went wrong, please try again.');
+        return $actionResult->data(new CategoryResource($result->data))->response();
     }
 
     /**
@@ -60,6 +65,10 @@ class CategoryController extends Controller
      */
     public function destroy(Category $category)
     {
-        //
+        $result=$this->service->deleteCategory($category);
+        $actionResult=$result->success?
+            (new ApiResponseBuilder())->message('Category deleted successfully.'):
+            (new ApiResponseBuilder())->message('Something went wrong, please try again.');
+        return $actionResult->response();
     }
 }
