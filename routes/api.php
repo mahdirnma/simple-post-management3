@@ -1,10 +1,9 @@
 <?php
 
 use App\Http\Controllers\Api\AdminLoginController;
-use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\UserLoginController;
 use App\Http\Controllers\Api\WriterLoginController;
-use Illuminate\Http\Request;
+use App\Http\Controllers\Api\CategoryController;
 use Illuminate\Support\Facades\Route;
 
 //Route::post('login', UserLoginController::class.'@login');
