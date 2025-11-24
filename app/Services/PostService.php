@@ -37,5 +37,4 @@ class PostService
             $Post->update(['is_active'=>0]);
         });
     }
-
 }
