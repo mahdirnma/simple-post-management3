@@ -40,6 +40,10 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+        'api_users'=>[
+            'driver' => 'passport',
+            'provider' => 'users',
+        ],
         'api_admin'=>[
             'driver' => 'passport',
             'provider' => 'admins',
