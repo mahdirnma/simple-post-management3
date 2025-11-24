@@ -12,6 +12,13 @@ use Illuminate\Support\Facades\Route;
 Route::post('/user/login', UserLoginController::class);
 Route::post('/admin/login', AdminLoginController::class);
 Route::post('/writer/login', WriterLoginController::class);
-Route::apiResource('categories', CategoryController::class);
-Route::apiResource('posts', PostController::class);
-Route::apiResource('tags', TagController::class);
+Route::middleware('auth:api_admin')->group(function () {
+    Route::apiResource('categories', CategoryController::class);
+    Route::apiResource('tags', TagController::class);
+});
+Route::middleware('auth:api_writer')->group(function () {
+    Route::apiResource('posts', PostController::class)->except(['index']);
+});
+Route::middleware('auth:api_users')->middleware('auth:api_writer')->group(function () {
+    Route::apiResource('posts', PostController::class)->only(['index']);
+});
