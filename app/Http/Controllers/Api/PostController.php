@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StorePostRequest;
+use App\Http\Requests\UpdatePostRequest;
 use App\Http\Resources\PostResource;
 use App\Models\Post;
 use App\Services\ApiResponseBuilder;
@@ -52,9 +53,13 @@ class PostController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Post $post)
+    public function update(UpdatePostRequest $request, Post $post)
     {
-        //
+        $result=$this->service->updatePost($request->all(), $post);
+        $actionResult=$result->success?
+            (new ApiResponseBuilder())->message('Post updated successfully.'):
+            (new ApiResponseBuilder())->message('Something went wrong, please try again.');
+        return $actionResult->data(new PostResource($post))->response();
     }
 
     /**
