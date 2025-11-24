@@ -40,6 +40,14 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+        'api_admin'=>[
+            'driver' => 'passport',
+            'provider' => 'admins',
+        ],
+        'api_writer'=>[
+            'driver' => 'passport',
+            'provider' => 'writers',
+        ]
     ],
 
     /*
@@ -64,6 +72,14 @@ return [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', App\Models\User::class),
         ],
+        'admins' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Admin::class,
+        ],
+        'writers' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Writer::class,
+        ]
 
         // 'users' => [
         //     'driver' => 'database',

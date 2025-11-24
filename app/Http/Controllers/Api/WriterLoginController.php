@@ -1,10 +1,11 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Api;
 
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
-class UserLoginController extends Controller
+class WriterLoginController extends Controller
 {
     /**
      * Handle the incoming request.
